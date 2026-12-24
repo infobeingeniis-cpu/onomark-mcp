@@ -18,15 +18,15 @@ const TOOLS = [
   {
     name: "trademark_search",
     description:
-      "Check a brand name against live trademarks in the United States and Canada. Returns a verdict (conflict, high_risk, review or clear), up to 10 matching live trademarks sorted by similarity, and a plain-language explanation of the risk. Costs credits by monthly volume: 100 for the first 500 trademark calls in a month, 75 up to 2,000, then 50.",
+      "Check a brand name against nine trademark registers: the United States and the European Union are queried live; Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador are answered from ONOMARK's own register databases, each with its own coverage note (complete, partial or degraded). Returns a verdict (conflict, high_risk, review or clear), up to 10 matching trademarks per register sorted by similarity, and a plain-language explanation of the risk. Costs credits by monthly volume: 100 for the first 500 trademark calls in a month, 75 up to 2,000, then 50.",
     inputSchema: {
       type: "object",
       properties: {
         name: { type: "string", minLength: 2, description: "The name to examine." },
         countries: {
           type: "array",
-          items: { type: "string", enum: ["US", "CA"] },
-          description: "Registers to search. Defaults to both US and CA.",
+          items: { type: "string", enum: ["US", "EU", "CA", "SG", "BR", "CL", "CO", "PE", "EC"] },
+          description: "Registers to search (US and EU live; CA, SG, BR, CL, CO, PE and EC from ONOMARK's own databases). Defaults to US and CA.",
         },
         limit: { type: "integer", minimum: 1, maximum: 10, description: "Max matches to return (default 10)." },
       },
@@ -183,7 +183,7 @@ async function handle(msg) {
         capabilities: { tools: {} },
         serverInfo: SERVER,
         instructions:
-          "ONOMARK tools: trademark_search checks a name against live US & Canada trademarks; trademark_logo_check compares a logo with official logos of conflicting marks (US/EU); validate_vat, validate_iban and validate_email validate European business identifiers (1 credit each); sme_bundle runs VAT + IBAN + email + company in one call (20 credits).",
+          "ONOMARK tools: trademark_search checks a name against nine trademark registers (US and EU live; Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador from ONOMARK's own register databases, each with its coverage note); trademark_logo_check compares a logo with official logos of conflicting marks (US/EU); validate_vat, validate_iban and validate_email validate European business identifiers (1 credit each); sme_bundle runs VAT + IBAN + email + company in one call (20 credits).",
       });
       return;
     }

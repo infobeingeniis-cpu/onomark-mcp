@@ -4,7 +4,7 @@ A thin [Model Context Protocol](https://modelcontextprotocol.io) server that wra
 
 | Tool | What it does | Cost |
 |---|---|---|
-| `trademark_search` | Check a brand name against live trademarks in the US & Canada — verdict (`conflict` / `high_risk` / `review` / `clear`), matching marks and a plain-language risk explanation | 100 → 50 credits by monthly volume |
+| `trademark_search` | Check a brand name against nine trademark registers — the US & EU queried live, and Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador from ONOMARK's own register databases, each with its coverage note — verdict (`conflict` / `high_risk` / `review` / `clear`), matching marks and a plain-language risk explanation | 100 → 50 credits by monthly volume |
 | `trademark_logo_check` | Compare your logo with the official logos of conflicting registered marks (US or EU): estimated similarity + OCR text of both logos | 200 credits |
 | `validate_vat` | Validate an EU VAT number; registered company name and address, official consultation number when a requester VAT is provided | 1 credit |
 | `validate_iban` | IBAN structure, mod-97 check digits, country and SEPA zone | 1 credit |
