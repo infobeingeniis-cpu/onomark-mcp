@@ -1,0 +1,19 @@
+# Smithery configuration for the ONOMARK MCP server (stdio).
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - onomarkApiKey
+    properties:
+      onomarkApiKey:
+        type: string
+        description: "Your ONOMARK API key (onmk_...). Get 25 free trial credits at https://onomark.com/developers/panel/"
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'github:infobeingeniis-cpu/onomark-mcp'],
+      env: { ONOMARK_API_KEY: config.onomarkApiKey }
+    })
+  exampleConfig:
+    onomarkApiKey: onmk_tu_clave
