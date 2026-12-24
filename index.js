@@ -117,6 +117,19 @@ const TOOLS = [
   },
 ];
 
+function gatewayArgs(tool, args) {
+  // La pasarela espera {name, country, logo}; el MCP público habla de
+  // {name, market, logo_base64}. Aquí se traduce (igual que en el MCP remoto).
+  if (tool.name === "trademark_logo_check") {
+    return {
+      name: args.name,
+      country: String(args.market ?? "US").toUpperCase(),
+      logo: args.logo_base64,
+    };
+  }
+  return args;
+}
+
 async function callApi(path, args) {
   if (!API_KEY) {
     return {
@@ -189,7 +202,7 @@ async function handle(msg) {
         replyError(id, -32602, "Unknown tool: " + String(name));
         return;
       }
-      const res = await callApi(tool.path, params.arguments || {});
+      const res = await callApi(tool.path, gatewayArgs(tool, params.arguments || {}));
       reply(id, { content: [{ type: "text", text: res.text }], isError: res.isError });
       return;
     }
