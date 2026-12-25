@@ -19,12 +19,11 @@
           }
         }
       ],
-      "identifier": "ghcr.io/infobeingeniis-cpu/onomark-mcp",
+      "identifier": "ghcr.io/infobeingeniis-cpu/onomark-mcp@sha256:fa4704220bb45623c9998c9f92ec39aad852837c30c74efdb69cd1eadecfeb40",
       "registryType": "oci",
       "transport": {
         "type": "stdio"
-      },
-      "version": "sha256:fa4704220bb45623c9998c9f92ec39aad852837c30c74efdb69cd1eadecfeb40"
+      }
     }
   ],
   "repository": {
