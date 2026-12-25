@@ -9,15 +9,14 @@
           "description": "ONOMARK API key. Get one at https://onomark.com/developers/ - includes 25 free trial credits.",
           "isSecret": true,
           "name": "ONOMARK_API_KEY",
-          "variables": [
-            {
+          "variables": {
+            "ONOMARK_API_KEY": {
               "description": "ONOMARK API key. Get one at https://onomark.com/developers/ - includes 25 free trial credits.",
               "format": "string",
               "isRequired": true,
-              "name": "ONOMARK_API_KEY",
               "value": "${input}"
             }
-          ]
+          }
         }
       ],
       "identifier": "ghcr.io/infobeingeniis-cpu/onomark-mcp",
