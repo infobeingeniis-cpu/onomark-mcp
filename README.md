@@ -2,6 +2,9 @@
 
 A thin [Model Context Protocol](https://modelcontextprotocol.io) server that wraps the **ONOMARK API** as tools for AI agents:
 
+[![onomark MCP server](https://glama.ai/mcp/servers/@infobeingeniis-cpu/onomark-mcp/badge)](https://glama.ai/mcp/servers/@infobeingeniis-cpu/onomark-mcp)
+
+
 | Tool | What it does | Cost |
 |---|---|---|
 | `trademark_search` | Check a brand name against nine trademark registers — the US & EU queried live, and Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador from ONOMARK's own register databases, each with its coverage note — verdict (`conflict` / `high_risk` / `review` / `clear`), matching marks and a plain-language risk explanation | 100 → 50 credits by monthly volume |
