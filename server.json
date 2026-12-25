@@ -1,1 +1,38 @@
-{"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","description":"Trademark answers for nine registers (US & EU live; Canada, Singapore, Brazil, Chile, Colombia, Peru and Ecuador from ONOMARK's own register databases), logo comparison against official register logos (US/EU), and EU VAT, IBAN and email validation as MCP tools.","name":"io.github.infobeingeniis-cpu/onomark","repository":{"source":"github","url":"https://github.com/infobeingeniis-cpu/onomark-mcp"},"title":"ONOMARK — trademark checks and EU validations","version":"1.0.0","websiteUrl":"https://onomark.com/developers/"}
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "MCP server for trademark name checks across 9 registers in one call: the US and EU live registers, plus complete or partial ONOMARK-held databases for Canada (1,472,782 records), Singapore (886,531), Brazil (868,800 processes), Chile (335,274), Colombia (49,316), Peru (41,600) and Ecuador (164,947, full gazette history since 2016), each country answered with its own coverage label. Also includes trademark logo checks and EU VAT, IBAN and email validation. Freemium: 25 free trial credits.",
+  "name": "io.github.infobeingeniis-cpu/onomark",
+  "packages": [
+    {
+      "environmentVariables": [
+        {
+          "description": "ONOMARK API key. Get one at https://onomark.com/developers/ - includes 25 free trial credits.",
+          "isSecret": true,
+          "name": "ONOMARK_API_KEY",
+          "variables": [
+            {
+              "description": "ONOMARK API key. Get one at https://onomark.com/developers/ - includes 25 free trial credits.",
+              "format": "string",
+              "isRequired": true,
+              "name": "ONOMARK_API_KEY",
+              "value": "${input}"
+            }
+          ]
+        }
+      ],
+      "identifier": "ghcr.io/infobeingeniis-cpu/onomark-mcp",
+      "registryType": "oci",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "sha256:fa4704220bb45623c9998c9f92ec39aad852837c30c74efdb69cd1eadecfeb40"
+    }
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/infobeingeniis-cpu/onomark-mcp"
+  },
+  "title": "ONOMARK — trademark checks and EU validations",
+  "version": "1.0.0",
+  "websiteUrl": "https://onomark.com/developers/"
+}
